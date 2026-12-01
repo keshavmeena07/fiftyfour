@@ -1,0 +1,40 @@
+/* Header, hero, footer */
+.top{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:20;transition:background .25s,box-shadow .25s}
+.top.scrolled,.top.open{background:#fff;box-shadow:0 6px 24px rgba(30,20,10,.09)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;line-height:1.05}
+.logo b{display:block;font-size:21px;font-weight:600}.logo small{display:block;font-size:14px;letter-spacing:.12em}
+.mark{display:flex;align-items:flex-end;gap:3px;height:30px}.mark i{width:8px;border-radius:3px 3px 1px 1px;background:currentColor}.mark i:nth-child(1){height:11px}.mark i:nth-child(2){height:20px}.mark i:nth-child(3){height:30px}
+.top .logo{color:#fff}.top.scrolled .logo,.top.open .logo{color:var(--orange-deep)}
+#nav ul{display:flex;gap:34px}#nav a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}#nav a:hover,#nav a[aria-current]{border-color:var(--orange)}
+.menu{display:none}
+
+.hero{position:relative;padding:136px 0 90px;background:radial-gradient(circle at 92% 20%,#ffe9da 0 12%,transparent 40%),var(--tint)}
+.blob{position:absolute;inset:0 38% 0 0;background:linear-gradient(125deg,#cf4d00 0%,#ee6000 50%,#ff8124 100%);border-radius:0 0 90px 0;clip-path:polygon(0 0,76% 0,100% 100%,0 100%);overflow:hidden;min-width:620px}
+.blob::before,.blob::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.blob::before{width:520px;height:520px;left:-120px;top:60px}.blob::after{width:340px;height:340px;left:-30px;top:150px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:500px}
+.hero-copy{color:#fff;display:grid;gap:22px;justify-items:start;max-width:540px}
+.badge{display:flex;align-items:center;gap:14px;font-size:18px}.badge::after{content:"";width:70px;height:1px;background:#fff}
+h1{font-size:clamp(34px,4.6vw,56px);font-weight:300}h1 strong{display:block;font-weight:700}
+.lead{font-size:18px;max-width:46ch}
+.art{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 36px rgba(150,70,10,.18))}
+.float{animation:float 5s ease-in-out infinite}.f2{animation-delay:-2.5s}
+.line{stroke-dasharray:520;animation:draw 1.8s ease-out both}
+@keyframes float{50%{transform:translateY(-10px)}}@keyframes draw{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
+
+footer{background:#222229;color:#fff;padding:60px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.foot{display:grid;grid-template-columns:1.4fr .8fr 1.2fr;gap:36px}
+footer h2{font-size:19px;margin-bottom:12px}footer ul{display:grid;gap:6px}footer a{text-decoration:none;overflow-wrap:anywhere}footer li a:hover{color:var(--orange-2);text-decoration:underline}
+footer .logo{color:var(--orange-2);margin-bottom:14px}footer p{color:#d5d5dc}
+.copyright{margin-top:38px;padding-top:20px;border-top:1px solid #3c3c46;text-align:center;font-size:15px}
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#12804b;color:#fff;box-shadow:0 10px 24px rgba(10,80,45,.35);transition:transform .2s}.fab:hover{transform:scale(1.08)}
+
+@media (max-width:920px){
+ .menu{display:grid;gap:5px;place-content:center;width:46px;height:46px;border:0;border-radius:10px;background:#fff;cursor:pointer}.menu span{width:22px;height:2px;background:var(--orange-deep)}
+ #nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;box-shadow:0 18px 24px rgba(30,20,10,.12);padding:6px 24px 18px}.top.open #nav{display:block}#nav ul{display:grid;gap:4px}
+ .hero{padding:108px 0 40px}.blob{inset:0 0 auto;height:auto;bottom:230px;min-width:0;clip-path:none;border-radius:0 0 70px 0}
+ .hero-grid{grid-template-columns:1fr;min-height:0}.hero-art{max-width:520px;width:100%;margin:18px auto 0}
+ .foot{grid-template-columns:1fr}
+}
+@media (max-width:560px){.blob{bottom:170px}.lead{font-size:17px}.actions .btn{width:100%}}
